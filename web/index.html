@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkubasi Belmawa UNNES — Portal Web PKM &amp; LIDM 2026</title>
+  <style>
+    :root {
+      --purple-dark: #4C1D95;
+      --purple-main: #6D28D9;
+      --purple-light: #EDE9FE;
+      --gold-main: #F59E0B;
+      --gold-light: #FEF3C7;
+      --blue-main: #0284C7;
+      --blue-light: #E0F2FE;
+      --green-main: #15803D;
+      --green-light: #DCFCE7;
+      --red-main: #DC2626;
+      --red-light: #FEE2E2;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .hidden { display: none !important; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #3B0764 0%, #5B21B6 55%, #1E3A8A 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .login-card h1 { font-size: 22px; font-weight: 800; color: var(--slate-900); }
+    .login-card p.sub { font-size: 13px; color: var(--slate-600); margin: 6px 0 20px; }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--slate-100);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .role-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--slate-600);
+      transition: 0.2s;
+    }
+    .role-btn.active {
+      background: var(--purple-dark);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(76, 29, 149, 0.25);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--slate-900);
+      background: #fff;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--purple-main); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--purple-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 12px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--purple-main); }
+    .btn-secondary {
+      padding: 9px 14px;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-outline {
+      padding: 9px 14px;
+      border: 1.5px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      padding: 9px 14px;
+      background: var(--red-light);
+      color: var(--red-main);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .btn-success {
+      padding: 9px 14px;
+      background: var(--green-main);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 260px;
+      background: #fff;
+      border-right: 1px solid var(--slate-200);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-brand {
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--slate-100);
+      margin-bottom: 14px;
+    }
+    .sidebar-brand h2 { font-size: 16px; font-weight: 800; color: var(--purple-dark); }
+    .sidebar-brand span { font-size: 11px; color: var(--slate-500); font-weight: 600; }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: left;
+      transition: 0.15s;
+    }
+    .nav-item:hover { background: var(--slate-100); }
+    .nav-item.active { background: var(--purple-light); color: var(--purple-dark); font-weight: 800; }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-bottom: 80px;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .mode-pills {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .mode-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+    .mode-pill.active { background: var(--purple-dark); color: #fff; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-pill {
+      position: relative;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--red-main);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .content {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #4C1D95, #6D28D9 60%, #1D4ED8);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; }
+    .hero p { font-size: 13px; opacity: 0.92; margin-top: 4px; max-width: 560px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--slate-900); }
+    .muted { font-size: 12px; color: var(--slate-500); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip.active { background: var(--purple-light); color: var(--purple-dark); }
+    .chip.gold.active { background: var(--gold-light); color: var(--slate-900); }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-purple { background: var(--purple-light); color: var(--purple-dark); }
+    .tag-gold { background: var(--gold-light); color: var(--slate-900); }
+    .tag-green { background: var(--green-light); color: var(--green-main); }
+    .tag-blue { background: var(--blue-light); color: var(--blue-main); }
+    .tag-red { background: var(--red-light); color: var(--red-main); }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .row-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill { height: 100%; background: var(--purple-main); border-radius: 999px; transition: width 0.25s; }
+
+    /* Chat */
+    .chat-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+    .bubble.me { align-self: flex-end; background: var(--purple-dark); color: #fff; }
+    .bubble.other { align-self: flex-start; background: #fff; border: 1px solid var(--slate-200); color: var(--slate-900); }
+    .bubble small { display: block; font-size: 10px; opacity: 0.75; margin-top: 4px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Bottom nav for mobile */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--slate-200);
+      z-index: 30;
+      padding: 6px 4px;
+    }
+    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .bottom-btn {
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      border-radius: 10px;
+    }
+    .bottom-btn.active { color: var(--purple-dark); background: var(--purple-light); }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: block; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .content { padding: 14px; }
+      .topbar { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-badge">🎓 Inkubasi Belmawa UNNES • Web</div>
+      <h1>Portal Persiapan PKM &amp; LIDM 2026</h1>
+      <p class="sub">Informasi lomba, pengingat tenggat, bimbingan dosen, manajemen dokumen, dan panduan resmi PKM &amp; LIDM VII 2026.</p>
+
+      <div class="role-switch">
+        <button type="button" class="role-btn active" id="roleMhsBtn" onclick="selectLoginRole('MAHASISWA')">Mahasiswa</button>
+        <button type="button" class="role-btn" id="roleDosenBtn" onclick="selectLoginRole('DOSEN')">Dosen Pembimbing</button>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email Kampus / Pribadi</label>
+          <input id="loginEmail" type="email" class="form-control" value="ayudyaartika@gmail.com" placeholder="nama@students.unnes.ac.id" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input id="loginPassword" type="password" class="form-control" value="unnes2026" placeholder="Masukkan kata sandi" required />
+        </div>
+        <button type="submit" class="btn-primary">Masuk ke Portal Web</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <section id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>Inkubasi UNNES</h2>
+        <span id="sidebarRoleLabel">Mode Mahasiswa • PKM &amp; LIDM 2026</span>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+      <button class="btn-outline" style="margin-top:12px;" onclick="logout()">Keluar / Ganti Akun</button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="mode-pills">
+          <button class="mode-pill active" id="modePkmBtn" onclick="switchMode('PKM')">PKM 2026</button>
+          <button class="mode-pill" id="modeLidmBtn" onclick="switchMode('LIDM')">LIDM VII 2026</button>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-pill" onclick="openNotifications()">
+            🔔 Notifikasi <span class="badge-count hidden" id="notifBadge">0</span>
+          </button>
+          <button class="icon-pill" onclick="navigate('profil')" id="topProfileBtn">👤 Profil</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner" id="bottomNav"></div>
+    </nav>
+  </section>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="modalBody"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "inkubasi_unnes_web_v1";
+
+    const DEFAULT_DATA = {
+      role: "MAHASISWA",
+      mode: "PKM",
+      tab: "beranda",
+      searchQuery: "",
+      exploreFilter: "Semua",
+      pdfGroup: "LIDM",
+      proposalFilter: "Semua",
+      mahasiswa: {
+        nama: "Ayudya Artika",
+        panggilan: "Ayudya",
+        nim: "1102424041",
+        prodi: "Teknologi Pendidikan",
+        fakultas: "FIPP",
+        angkatan: "2024",
+        email: "ayudyaartika@gmail.com"
+      },
+      dosen: {
+        nama: "Prof. Dr. Andi Pratama, M.Pd.",
+        nuptk: "0012345678",
+        fakultas: "FIPP",
+        kuotaTerpakai: 3,
+        kuotaMaksimal: 5,
+        statusKuota: "OPEN"
+      },
+      timelines: [
+        { id: "pkm-1", mode: "PKM", title: "Pendaftaran Akun SIMBelmawa", date: "1 Feb – 31 Mar 2026", desc: "Pembukaan akun SIMBelmawa resmi melalui operator kemahasiswaan UNNES.", status: "Selesai", reminder: false },
+        { id: "pkm-2", mode: "PKM", title: "Pengumuman Kuota & Review Internal UNNES", date: "15 Apr – 10 Mei 2026", desc: "Penetapan kuota per fakultas, unggah proposal internal ke SIPP UNNES, dan bimbingan terpusat.", status: "14 hari lagi", reminder: true },
+        { id: "pkm-3", mode: "PKM", title: "Validasi Format & Rekomendasi ACC Dosen", date: "11 – 25 Mei 2026", desc: "Pemeriksaan margin 4-3-3-3 cm, font TNR 12 pt, serta persetujuan akhir dosen pembimbing.", status: "29 hari lagi", reminder: true },
+        { id: "pkm-4", mode: "PKM", title: "Batas Akhir Unggah Proposal SIMBelmawa", date: "30 Mei 2026", desc: "Batas akhir submit proposal final ke portal nasional SIMBelmawa Kemendiktisaintek.", status: "34 hari lagi", reminder: true },
+        { id: "lidm-1", mode: "LIDM", title: "Peluncuran & Seleksi Internal UNNES", date: "19 Mei – 19 Jul 2026", desc: "Peluncuran LIDM VII (19 Mei), ToT juri internal (3–5 Jun), & seleksi internal UNNES (Klaster I maks 10 tim/divisi).", status: "Aktif", reminder: true },
+        { id: "lidm-2", mode: "LIDM", title: "Pendaftaran & Unggah Proposal Seleksi Nasional", date: "19 Mei – 19 Jul 2026", desc: "Operator PT & tim mengunggah proposal PDF maks 8 MB dan tautan video proses ke portal kompetisicerdas.kemdiktisaintek.go.id.", status: "25 hari lagi", reminder: true },
+        { id: "lidm-3", mode: "LIDM", title: "Penjurian Seleksi Nasional & Pengumuman Finalis", date: "20 Jul – 18 Ags 2026", desc: "Penjurian nasional (20 Jul–13 Ags) dan pengumuman resmi tim finalis pada 18 Agustus 2026.", status: "55 hari lagi", reminder: true },
+        { id: "lidm-4", mode: "LIDM", title: "Daftar Ulang HKI & Babak Final Luring", date: "19 Ags – 4 Nov 2026", desc: "Daftar ulang finalis + bukti HKI DJKI (19–23 Okt) dan babak final luring 2–4 November 2026.", status: "90 hari lagi", reminder: true }
+      ],
+      milestones: [
+        { step: 1, title: "Pembentukan ide & pemilihan skema", done: true, tasks: [
+          { id: "m1", label: "Observasi masalah nyata / mitra", checked: true },
+          { id: "m2", label: "Rekrut anggota tim lintas prodi", checked: true }
+        ]},
+        { step: 2, title: "Draf mini proposal & pengajuan bimbingan", done: true, tasks: [
+          { id: "m3", label: "Susun ringkasan gagasan 2–3 halaman", checked: true },
+          { id: "m4", label: "Ajukan bimbingan ke Dosen Pembimbing", checked: true }
+        ]},
+        { step: 3, title: "Review & bimbingan di Ruang Diskusi", done: false, tasks: [
+          { id: "m5", label: "Konsultasi metodologi & kebaruan karya", checked: true },
+          { id: "m6", label: "Perbaikan catatan revisi Bab 1–2", checked: false }
+        ]},
+        { step: 4, title: "Format Checking & Unggah SIPP / Nasional", done: false, tasks: [
+          { id: "m7", label: "Lolos 8/8 parameter AI Compliance Checker", checked: false },
+          { id: "m8", label: "Dapat ACC Dosen & submit portal resmi", checked: false }
+        ]}
+      ],
+      schemes: [
+        { code: "PKM-RE", type: "PKM", name: "Riset Eksakta", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Laporan, Artikel Ilmiah, Akun Medsos", desc: "Penelitian terukur pada rumpun ilmu sains dan teknologi mutakhir." },
+        { code: "PKM-RSH", type: "PKM", name: "Riset Sosial Humaniora", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Laporan, Artikel Ilmiah, Akun Medsos", desc: "Riset fenomena sosial, pendidikan, budaya, dan kearifan lokal." },
+        { code: "PKM-K", type: "PKM", name: "Kewirausahaan", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Produk Komersial, Laporan, Medsos", desc: "Penciptaan rintisan usaha mahasiswa berbasis inovasi produk." },
+        { code: "PKM-PM", type: "PKM", name: "Pengabdian Kepada Masyarakat", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Buku Pedoman Mitra, Laporan, Medsos", desc: "Bantuan iptek kepada mitra non-profit (PKK, sekolah, panti), jarak maks 200 km." },
+        { code: "PKM-PI", type: "PKM", name: "Penerapan IPTEK", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Sistem Terpasang di Mitra Usaha, Laporan", desc: "Solusi teknologi spesifik untuk mitra usaha mikro/produktif." },
+        { code: "PKM-KC", type: "PKM", name: "Karsa Cipta", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Prototipe Fungsional, Video, Medsos", desc: "Karya konstruktif berbasis karsa dan nalar minimal prototipe siap uji." },
+        { code: "PKM-VGK", type: "PKM", name: "Video Gagasan Konstruktif", fund: "Rp6–8 jt (+PT maks Rp2 jt)", target: "Video YouTube Gagasan Futuristik", desc: "Video animasi/live action berisi gagasan solutif isu nasional/SDGs." },
+        { code: "PKM-GFT", type: "PKM", name: "Gagasan Futuristik Tertulis", fund: "Insentif Rp1.500.000", target: "Artikel Gagasan Futuristik", desc: "Gagasan antisipatif jangka panjang berskala nasional/global." },
+        { code: "ITDP", type: "LIDM", name: "Inovasi Teknologi Digital Pendidikan (Divisi I)", fund: "Medali & Dana Pembinaan", target: "Proposal ≤8 MB, Video Proses 50%/100% (720p ≤3 mnt), Purwarupa & HKI", desc: "Edutech berbasis AI, Data Science, IoT, Blockchain untuk ekosistem pendidikan." },
+        { code: "IPDP", type: "LIDM", name: "Inovasi Pembelajaran Digital Pendidikan (Divisi II)", fund: "Medali & Dana Pembinaan", target: "Proposal ≤8 MB (Kode IPDP & 7 Tema Karakter), Video ≤4 mnt, HKI", desc: "Model, strategi, & media pembelajaran digital interaktif berbasis deep learning." },
+        { code: "VDP", type: "LIDM", name: "Video Digital Pendidikan (Divisi III)", fund: "Medali & Dana Pembinaan", target: "Proposal, Poster, Dok. Shooting, Video 3–5 mnt (tanpa aset AI)", desc: "Kreasi video edukasi ESD/SDGs di YouTube 720p/1080p berwatermark LIDM 2026." },
+        { code: "PDP", type: "LIDM", name: "Poster Digital Pendidikan (Divisi IV)", fund: "Medali & Dana Pembinaan", target: "Poster 4:5 (80×100 cm 300 dpi) IG, 3 Cek AI, Timelapse Layar+Kamera", desc: "Poster kampanye literasi 3 pilar dengan verifikasi keaslian 3 AI checker." },
+        { code: "MDP", type: "LIDM", name: "Microteaching Digital Pendidikan (Divisi V)", fund: "Medali & Dana Pembinaan", target: "RPP 10 mnt, Bahan Ajar, LKPD, Video ≤10 mnt (min. 15 murid nyata)", desc: "Praktik pengajaran mikro luring berbasis digitalisasi tanpa percepatan video." }
+      ],
+      pdfs: [
+        { id: "pkm-umum", group: "PKM", badge: "Panduan Umum PKM 2026", size: "1.1 MB • 35 Hlm", title: "Buku Panduan Umum PKM Belmawa 2026", file: "../app/src/main/assets/pkm_docs/PKM-Panduan-Umum-2026.pdf", summary: "Memuat skema pendanaan 8 bidang (Rp6–8 jt + dana PT maks Rp2 jt), 2 bidang insentif (Rp1,5 jt), 10 Tema Tematik PKM 2026, uji similaritas maks 25%, dan ketentuan GenAI." },
+        { id: "pkm-pm", group: "PKM", badge: "Panduan PKM-PM 2026", size: "1.2 MB • 39 Hlm", title: "Buku Panduan PKM Pengabdian Kepada Masyarakat (PKM-PM) 2026", file: "../app/src/main/assets/pkm_docs/PKM-PM-2026.pdf", summary: "Mengatur syarat mitra non-profit, jarak maks 200 km, pelaksanaan luring penuh, sistematika 10 halaman inti, Daftar Pustaka Harvard Style, & luaran Buku Pedoman Mitra." },
+        { id: "pkm-kc", group: "PKM", badge: "Panduan PKM-KC 2026", size: "1.3 MB • 39 Hlm", title: "Buku Panduan PKM Karsa Cipta (PKM-KC) 2026", file: "../app/src/main/assets/pkm_docs/PKM-KC-2026.pdf", summary: "Menjelaskan karya konstruktif minimal skala prototipe siap uji coba, Fase Inspirasi–Konstruksi–Implementasi, Lampiran Gambaran Teknologi & Uji Similaritas." },
+        { id: "prop-pm-real", group: "PKM", badge: "Proposal Lolos PKM-PM", size: "1.7 MB • 22 Hlm", title: "Contoh Proposal Lolos: Pelatihan Pengolahan Ampas Tahu Ibu-Ibu PKK", file: "../app/src/main/assets/pkm_docs/Proposal_PKM_PM_Ampas_Tahu_PKK_Kemanggisan.pdf", summary: "Contoh nyata proposal PKM-PM lengkap Bab 1–4, rincian RAB Rp8.331.000, jadwal 4 bulan, biodata, kesediaan mitra, dan peta Google Maps." },
+        { id: "lidm-umum", group: "LIDM", badge: "Panduan Umum LIDM 2026", size: "2.0 MB • 78 Hlm", title: "Buku Panduan Resmi LIDM VII Tahun 2026 — Kemendiktisaintek", file: "../app/src/main/assets/pkm_docs/Panduan-LIDM-VII-2026.pdf", summary: "Jadwal Mei–Nov 2026, klasterisasi PT (UNNES Klaster I maks 10 tim/divisi), tim 3–4 mhs, batas GenAI ≤25% + Surat Transparansi AI, & HKI DJKI untuk finalis." },
+        { id: "lidm-itdp", group: "LIDM", badge: "Divisi I ITDP 2026", size: "1.5 MB • 14 Hlm", title: "Panduan Divisi I LIDM VII 2026 — Inovasi Teknologi Digital Pendidikan", file: "../app/src/main/assets/pkm_docs/01-ITDP-LIDM-2026.pdf", summary: "Inovasi edutech makro/mikro. Proposal maks 8 MB, video proses 50%/100% MP4 720p ≤3 menit, final 10 mnt presentasi+demo + 15 mnt tanya jawab." },
+        { id: "lidm-ipdp", group: "LIDM", badge: "Divisi II IPDP 2026", size: "2.1 MB • 16 Hlm", title: "Panduan Divisi II LIDM VII 2026 — Inovasi Pembelajaran Digital Pendidikan", file: "../app/src/main/assets/pkm_docs/02-IPDP-LIDM-2026.pdf", summary: "Wajib memenuhi Kode IPDP, deep learning, & 1 dari 7 Tema Penanaman Karakter. Video proses 70%/100% ≤4 mnt. Final = 30% Seleksi + 70% Final." },
+        { id: "lidm-vdp", group: "LIDM", badge: "Divisi III VDP 2026", size: "2.6 MB • 11 Hlm", title: "Panduan Divisi III LIDM VII 2026 — Video Digital Pendidikan", file: "../app/src/main/assets/pkm_docs/03-VDP-LIDM-2026.pdf", summary: "Video edukasi ESD/SDGs 3–5 menit 720p/1080p, watermark LIDM 2026 opacity 60% kanan atas, cuplikan luar maks 10%, DILARANG aset gambar/footage AI." },
+        { id: "lidm-pdp", group: "LIDM", badge: "Divisi IV PDP 2026", size: "5.9 MB • 27 Hlm", title: "Panduan Divisi IV LIDM VII 2026 — Poster Digital Pendidikan", file: "../app/src/main/assets/pkm_docs/04-PDP-LIDM-2026.pdf", summary: "Poster portrait 4:5 (cetak 80×100 cm 300 dpi) di IG, 3 screenshot cek AI berbeda, video timelapse screen recording + kamera fisik menyorot monitor." },
+        { id: "lidm-mdp", group: "LIDM", badge: "Divisi V MDP 2026", size: "2.9 MB • 15 Hlm", title: "Panduan Divisi V LIDM VII 2026 — Microteaching Digital Pendidikan", file: "../app/src/main/assets/pkm_docs/05-MDP-LIDM-2026.pdf", summary: "RPP 10 menit, Bahan Ajar, Media, LKPD, & video luring maks 10 mnt (min. 15 murid nyata non-animasi). Seleksi: 50% RPP + 50% Video." },
+        { id: "lidm-op", group: "LIDM", badge: "Operator PT LIDM 2026", size: "1.9 MB • 14 Hlm", title: "Panduan Aplikasi Operator Perguruan Tinggi LIDM 2026", file: "../app/src/main/assets/pkm_docs/Panduan-Operator-LIDM-2026.pdf", summary: "Alur registrasi operator PT di portal kompetisicerdas.kemdiktisaintek.go.id, pendaftaran tim lomba, manajer tim, dosen pendamping, & pengesahan." }
+      ],
+      drafts: [
+        { id: "d-1", name: "Proposal_PKM-KC-v2.pdf", size: "2.4 MB", scheme: "PKM-KC", status: "Lolos 8/8 Parameter Format" }
+      ],
+      compliance: [
+        { label: "Ukuran Kertas ISO A4 & Margin 4-3-3-3 cm", ok: true },
+        { label: "Font Times New Roman 12 pt & Spasi 1.15 Justified", ok: true },
+        { label: "Halaman Inti (Bab 1–Daftar Pustaka) ≤ 10 Halaman", ok: true },
+        { label: "Proporsi RAB 4 Pos Belanja (Bahan ≤60%, Sewa ≤15%)", ok: true },
+        { label: "Uji Similaritas Turnitin/iThenticate ≤ 25%", ok: true },
+        { label: "Transparansi Generative AI ≤ 25% (Ketentuan 2026)", ok: true }
+      ],
+      lecturers: [
+        { id: "dos-1", name: "Prof. Dr. Andi Pratama, M.Pd.", dept: "FIPP • Teknologi Pendidikan", expertise: "PKM-KC, VDP LIDM", quotaLeft: 2, quotaMax: 5 },
+        { id: "dos-2", name: "Dr. Tri Astuti, S.Pd., M.Pd.", dept: "FIPP • Kurikulum & Teknologi", expertise: "PKM-PM, IPDP LIDM", quotaLeft: 1, quotaMax: 5 },
+        { id: "dos-4", name: "Dra. Sri Wahyuni, M.Si.", dept: "FMIPA • Biologi", expertise: "PKM-RE, Riset Hayati", quotaLeft: 3, quotaMax: 5 }
+      ],
+      requests: [
+        { id: "req-1", teamName: "Tim Inovasi Edukasi", scheme: "PKM-KC", title: "Media Pembelajaran AR Tata Surya untuk Siswa SD", lecturerName: "Prof. Dr. Andi Pratama, M.Pd.", status: "PENDING" }
+      ],
+      channels: [
+        { id: "ch-1", teamName: "Tim Kreatif 7", scheme: "PKM-KC", lecturerName: "Prof. Dr. Andi Pratama, M.Pd.", messages: [
+          { sender: "Prof. Dr. Andi Pratama, M.Pd.", role: "DOSEN", text: "Silakan lengkapi draf Bab 3 metode pengujian purwarupa AR ya.", time: "09:15" },
+          { sender: "Ayudya", role: "MAHASISWA", text: "Baik Pak, draf revisi sudah kami unggah ke menu Proyek Saya.", time: "09:34" }
+        ]}
+      ],
+      activeChannelId: "ch-1",
+      notifications: [
+        { id: "n1", role: "MAHASISWA", title: "Panduan Resmi LIDM VII 2026 Tersedia", body: "7 PDF panduan umum, operator PT, dan seluruh 5 divisi LIDM 2026 kini bisa dibuka di Eksplorasi.", read: false },
+        { id: "n2", role: "MAHASISWA", title: "Pengingat Seleksi Internal PKM UNNES", body: "Tenggat unggah seleksi internal tersisa 14 hari lagi.", read: false },
+        { id: "n3", role: "DOSEN", title: "Permintaan Bimbingan Baru", body: "Tim Inovasi Edukasi mengajukan bimbingan proposal PKM-KC.", read: false }
+      ]
+    };
+
+    let state = loadState();
+    let loginRole = "MAHASISWA";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch (_) {}
+      return structuredClone(DEFAULT_DATA);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function extractNameFromEmail(email) {
+      const local = (email || "").trim().split("@")[0];
+      if (!local) return { full: "Pengguna UNNES", nick: "Pengguna" };
+      const words = local
+        .replace(/[._\-+]+/g, " ")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .split(/\s+/)
+        .map(w => w.replace(/\d+$/, ""))
+        .filter(Boolean)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+      const full = words.join(" ") || local;
+      return { full, nick: words[0] || full };
+    }
+
+    function selectLoginRole(role) {
+      loginRole = role;
+      document.getElementById("roleMhsBtn").classList.toggle("active", role === "MAHASISWA");
+      document.getElementById("roleDosenBtn").classList.toggle("active", role === "DOSEN");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const { full, nick } = extractNameFromEmail(email);
+      state.role = loginRole;
+      if (loginRole === "MAHASISWA") {
+        state.mahasiswa.nama = full;
+        state.mahasiswa.panggilan = nick;
+        state.mahasiswa.email = email;
+      } else {
+        state.dosen.nama = full;
+      }
+      state.tab = "beranda";
+      saveState();
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      render();
+    }
+
+    function logout() {
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      state.pdfGroup = mode;
+      saveState();
+      render();
+    }
+
+    function navigate(tab) {
+      state.tab = tab;
+      saveState();
+      render();
+    }
+
+    function toggleReminder(id) {
+      state.timelines = state.timelines.map(t => t.id === id ? { ...t, reminder: !t.reminder } : t);
+      saveState();
+      render();
+    }
+
+    function toggleMilestoneTask(step, taskId) {
+      state.milestones = state.milestones.map(m => {
+        if (m.step !== step) return m;
+        const tasks = m.tasks.map(t => t.id === taskId ? { ...t, checked: !t.checked } : t);
+        return { ...m, tasks, done: tasks.every(t => t.checked) };
+      });
+      saveState();
+      render();
+    }
+
+    function handleFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+      state.drafts.unshift({
+        id: "d-" + Date.now(),
+        name: file.name,
+        size: sizeMb,
+        scheme: state.mode === "LIDM" ? "LIDM VII 2026" : "PKM-KC 2026",
+        status: "Lolos Format Dasar"
+      });
+      saveState();
+      render();
+    }
+
+    function submitGuidance(e) {
+      e.preventDefault();
+      const teamName = document.getElementById("reqTeam").value.trim();
+      const scheme = document.getElementById("reqScheme").value;
+      const title = document.getElementById("reqTitle").value.trim();
+      const lecturerName = document.getElementById("reqLecturer").value;
+      if (!teamName || !title) return;
+
+      state.requests.unshift({
+        id: "req-" + Date.now(),
+        teamName, scheme, title, lecturerName, status: "PENDING"
+      });
+      state.notifications.unshift({
+        id: "n-" + Date.now(),
+        role: "DOSEN",
+        title: "Permintaan Bimbingan Baru",
+        body: `${teamName} (${scheme}) mengajukan bimbingan: "${title}"`,
+        read: false
+      });
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function approveRequest(reqId) {
+      const req = state.requests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = "ACCEPTED";
+      const chId = "ch-" + Date.now();
+      state.channels.unshift({
+        id: chId,
+        teamName: req.teamName,
+        scheme: req.scheme,
+        lecturerName: req.lecturerName,
+        messages: [
+          {
+            sender: req.lecturerName,
+            role: "DOSEN",
+            text: `Halo ${req.teamName}, pengajuan bimbingan telah disetujui. Silakan diskusikan draf proposal Anda di Ruang Diskusi ini.`,
+            time: "Baru saja"
+          }
+        ]
+      });
+      state.activeChannelId = chId;
+      state.notifications.unshift({
+        id: "n-" + Date.now(),
+        role: "MAHASISWA",
+        title: "Bimbingan Disetujui Dosen!",
+        body: `${req.lecturerName} menyetujui ${req.teamName}. Ruang Diskusi kini aktif.`,
+        read: false
+      });
+      saveState();
+      render();
+    }
+
+    function rejectRequest(reqId) {
+      const req = state.requests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = "REJECTED";
+      saveState();
+      render();
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const ch = state.channels.find(c => c.id === state.activeChannelId);
+      if (!ch) return;
+      ch.messages.push({
+        sender: state.role === "MAHASISWA" ? state.mahasiswa.panggilan : state.dosen.nama,
+        role: state.role,
+        text,
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+      });
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function openPdfModal(id) {
+      const pdf = state.pdfs.find(p => p.id === id);
+      if (!pdf) return;
+      showModal(`
+        <div class="card-header">
+          <span class="tag tag-purple">${pdf.badge}</span>
+          <button class="btn-outline" onclick="closeModal()">Tutup</button>
+        </div>
+        <h3 style="font-size:17px;margin-bottom:6px;">${pdf.title}</h3>
+        <p class="muted" style="margin-bottom:12px;">Ukuran: ${pdf.size}</p>
+        <p style="font-size:13px;color:var(--slate-700);margin-bottom:16px;">${pdf.summary}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="${pdf.file}" target="_blank" rel="noopener" class="btn-primary" style="width:auto;">📄 Buka PDF Lengkap</a>
+          <a href="${pdf.file}" download class="btn-secondary">⬇ Unduh PDF</a>
+        </div>
+      `);
+    }
+
+    function openGuidanceModal() {
+      showModal(`
+        <div class="card-header">
+          <h3 class="card-title">Ajukan Bimbingan Dosen UNNES</h3>
+          <button class="btn-outline" onclick="closeModal()">Tutup</button>
+        </div>
+        <form onsubmit="submitGuidance(event)">
+          <div class="form-group">
+            <label>Nama Tim</label>
+            <input id="reqTeam" class="form-control" placeholder="Contoh: Tim EduTech UNNES" required />
+          </div>
+          <div class="form-group">
+            <label>Skema PKM / Divisi LIDM</label>
+            <select id="reqScheme" class="form-control">
+              <option>PKM-KC</option><option>PKM-PM</option><option>PKM-RE</option><option>PKM-K</option>
+              <option>LIDM Divisi I (ITDP)</option><option>LIDM Divisi II (IPDP)</option>
+              <option>LIDM Divisi III (VDP)</option><option>LIDM Divisi IV (PDP)</option><option>LIDM Divisi V (MDP)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Judul Proposal / Karya</label>
+            <input id="reqTitle" class="form-control" placeholder="Masukkan judul singkat proposal" required />
+          </div>
+          <div class="form-group">
+            <label>Pilih Dosen Pembimbing</label>
+            <select id="reqLecturer" class="form-control">
+              ${state.lecturers.map(l => `<option value="${l.name}">${l.name} (Sisa kuota: ${l.quotaLeft})</option>`).join("")}
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Kirim Pengajuan Bimbingan</button>
+        </form>
+      `);
+    }
+
+    function openNotifications() {
+      const list = state.notifications.filter(n => n.role === state.role);
+      showModal(`
+        <div class="card-header">
+          <h3 class="card-title">Notifikasi (${list.length})</h3>
+          <button class="btn-secondary" onclick="markAllNotifsRead()">Tandai Dibaca</button>
+        </div>
+        <div class="list-stack">
+          ${list.map(n => `
+            <div class="row-item" style="align-items:flex-start;flex-direction:column;gap:4px;background:${n.read ? '#fff' : 'var(--purple-light)'}">
+              <strong style="font-size:13px;">${n.title}</strong>
+              <span class="muted" style="color:var(--slate-700);">${n.body}</span>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    function markAllNotifsRead() {
+      state.notifications = state.notifications.map(n => n.role === state.role ? { ...n, read: true } : n);
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function showModal(html) {
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    function render() {
+      document.getElementById("modePkmBtn").classList.toggle("active", state.mode === "PKM");
+      document.getElementById("modeLidmBtn").classList.toggle("active", state.mode === "LIDM");
+
+      const unread = state.notifications.filter(n => n.role === state.role && !n.read).length;
+      const badge = document.getElementById("notifBadge");
+      badge.textContent = unread;
+      badge.classList.toggle("hidden", unread === 0);
+
+      const userLabel = state.role === "MAHASISWA" ? state.mahasiswa.panggilan : state.dosen.nama;
+      document.getElementById("topProfileBtn").textContent = "👤 " + userLabel;
+      document.getElementById("sidebarRoleLabel").textContent =
+        (state.role === "MAHASISWA" ? "Mahasiswa" : "Dosen Pembimbing") + " • " + (state.mode === "PKM" ? "PKM 2026" : "LIDM VII 2026");
+
+      const tabs = [
+        { id: "beranda", label: "🏠 Beranda" },
+        { id: "eksplorasi", label: "📚 Eksplorasi" },
+        { id: "proyek", label: "📁 Proyek Saya" },
+        { id: "komunitas", label: "💬 Bimbingan" },
+        { id: "profil", label: "👤 Profil" }
+      ];
+      document.getElementById("sidebarNav").innerHTML = tabs.map(t =>
+        `<button class="nav-item ${state.tab === t.id ? "active" : ""}" onclick="navigate('${t.id}')">${t.label}</button>`
+      ).join("");
+      document.getElementById("bottomNav").innerHTML = tabs.map(t =>
+        `<button class="bottom-btn ${state.tab === t.id ? "active" : ""}" onclick="navigate('${t.id}')">${t.label}</button>`
+      ).join("");
+
+      const main = document.getElementById("mainContent");
+      if (state.tab === "beranda") main.innerHTML = renderBeranda();
+      else if (state.tab === "eksplorasi") main.innerHTML = renderEksplorasi();
+      else if (state.tab === "proyek") main.innerHTML = renderProyek();
+      else if (state.tab === "komunitas") main.innerHTML = renderKomunitas();
+      else main.innerHTML = renderProfil();
+    }
+
+    function renderBeranda() {
+      const activeTimelines = state.timelines.filter(t => t.mode === state.mode);
+      const totalTasks = state.milestones.flatMap(m => m.tasks).length;
+      const doneTasks = state.milestones.flatMap(m => m.tasks).filter(t => t.checked).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      return `
+        <div class="hero">
+          <div>
+            <span class="tag tag-gold" style="margin-bottom:8px;">${state.mode === "PKM" ? "Mode Aktif: PKM Belmawa 2026" : "Mode Aktif: LIDM VII 2026 (UNNES Klaster I)"}</span>
+            <h1>Halo, ${state.role === "MAHASISWA" ? state.mahasiswa.nama : state.dosen.nama}!</h1>
+            <p>${state.mode === "PKM"
+              ? "Pantau jadwal SIMBelmawa, kuota internal UNNES, dan persiapkan proposal PKM sesuai pedoman 2026."
+              : "Ikuti jadwal resmi LIDM VII Mei–November 2026 dan akses 7 panduan PDF resmi Kemendiktisaintek."}</p>
+          </div>
+          <button class="btn-secondary" onclick="navigate('eksplorasi')">Buka Panduan Resmi PDF →</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Linimasa &amp; Pengingat Tenggat (${state.mode})</h3>
+              <span class="tag tag-purple">${activeTimelines.length} Tahap</span>
+            </div>
+            <div class="list-stack">
+              ${activeTimelines.map(t => `
+                <div class="row-item" style="align-items:flex-start;">
+                  <div>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      <strong style="font-size:13px;">${t.title}</strong>
+                      <span class="tag tag-blue">${t.status}</span>
+                    </div>
+                    <div class="muted" style="font-weight:700;color:var(--purple-dark);margin:2px 0;">📅 ${t.date}</div>
+                    <p class="muted">${t.desc}</p>
+                  </div>
+                  <button class="${t.reminder ? "btn-secondary" : "btn-outline"}" onclick="toggleReminder('${t.id}')">
+                    ${t.reminder ? "🔔 Aktif" : "🔕 Off"}
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Milestone Tracker Persiapan Tim</h3>
+              <span class="tag tag-green">${pct}% Selesai</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="list-stack" style="margin-top:12px;">
+              ${state.milestones.map(m => `
+                <div class="row-item" style="flex-direction:column;align-items:stretch;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13px;">Tahap ${m.step}: ${m.title}</strong>
+                    <span class="tag ${m.done ? "tag-green" : "tag-gold"}">${m.done ? "Selesai" : "Berjalan"}</span>
+                  </div>
+                  ${m.tasks.map(tk => `
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--slate-700);cursor:pointer;">
+                      <input type="checkbox" ${tk.checked ? "checked" : ""} onchange="toggleMilestoneTask(${m.step}, '${tk.id}')" />
+                      ${tk.label}
+                    </label>
+                  `).join("")}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEksplorasi() {
+      const q = state.searchQuery.toLowerCase();
+      const filteredPdfs = state.pdfs.filter(p =>
+        (state.pdfGroup === "ALL" || p.group === state.pdfGroup) &&
+        (!q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q))
+      );
+      const filteredSchemes = state.schemes.filter(s =>
+        !q || s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Eksplorasi Belajar &amp; Repositori PDF Resmi 2026</h2>
+              <p class="muted">11 PDF Asli Panduan PKM Belmawa 2026, LIDM VII 2026 (5 Divisi + Operator PT), &amp; Proposal Lolos.</p>
+            </div>
+          </div>
+          <input class="form-control" placeholder="Cari skema PKM, divisi LIDM (ITDP/IPDP/VDP/PDP/MDP), atau panduan..." value="${state.searchQuery}" oninput="state.searchQuery=this.value;render();" />
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Panduan Resmi PKM &amp; LIDM VII 2026 (PDF Asli)</h3>
+            <div class="chip-row">
+              <button class="chip ${state.pdfGroup === "LIDM" ? "gold active" : ""}" onclick="state.pdfGroup='LIDM';render();">LIDM VII 2026 (7)</button>
+              <button class="chip ${state.pdfGroup === "PKM" ? "active" : ""}" onclick="state.pdfGroup='PKM';render();">PKM &amp; Proposal (4)</button>
+              <button class="chip ${state.pdfGroup === "ALL" ? "active" : ""}" onclick="state.pdfGroup='ALL';render();">Semua (11)</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${filteredPdfs.map(p => `
+              <div class="row-item" style="flex-direction:column;align-items:stretch;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag ${p.group === "LIDM" ? "tag-gold" : "tag-purple"}">${p.badge}</span>
+                  <span class="muted">${p.size}</span>
+                </div>
+                <strong style="font-size:14px;">${p.title}</strong>
+                <p class="muted" style="color:var(--slate-600);">${p.summary}</p>
+                <div style="display:flex;gap:8px;margin-top:6px;">
+                  <button class="btn-secondary" onclick="openPdfModal('${p.id}')">👁 Ringkasan &amp; Buka</button>
+                  <a href="${p.file}" download class="btn-outline">⬇ Unduh PDF</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">8 Skema PKM &amp; 5 Divisi Resmi LIDM VII 2026</h3>
+          </div>
+          <div class="grid-3">
+            ${filteredSchemes.map(s => `
+              <div class="row-item" style="flex-direction:column;align-items:stretch;justify-content:flex-start;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag ${s.type === "LIDM" ? "tag-gold" : "tag-purple"}">${s.code}</span>
+                  <span class="tag tag-blue">${s.type}</span>
+                </div>
+                <strong style="font-size:13px;">${s.name}</strong>
+                <p class="muted">${s.desc}</p>
+                <p class="muted" style="color:var(--purple-dark);font-weight:600;">Luaran: ${s.target}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProyek() {
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Manajemen Dokumen &amp; Unggah Proposal</h3>
+              <label class="btn-secondary" style="cursor:pointer;">
+                + Unggah PDF
+                <input type="file" accept=".pdf" style="display:none;" onchange="handleFileUpload(this)" />
+              </label>
+            </div>
+            <div class="list-stack">
+              ${state.drafts.map(d => `
+                <div class="row-item">
+                  <div>
+                    <strong style="font-size:13px;">📄 ${d.name}</strong>
+                    <div class="muted">${d.scheme} • ${d.size}</div>
+                  </div>
+                  <span class="tag tag-green">${d.status}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Checklist Format &amp; Kepatuhan Pedoman 2026</h3>
+              <span class="tag tag-green">6/6 Valid</span>
+            </div>
+            <div class="list-stack">
+              ${state.compliance.map(c => `
+                <div class="row-item">
+                  <span style="font-size:13px;font-weight:600;">${c.label}</span>
+                  <span class="tag tag-green">✓ Lolos</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKomunitas() {
+      const ch = state.channels.find(c => c.id === state.activeChannelId) || state.channels[0];
+      return `
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">${state.role === "MAHASISWA" ? "Pengajuan Bimbingan Dosen" : "Permintaan Bimbingan Masuk"}</h3>
+              ${state.role === "MAHASISWA" ? `<button class="btn-secondary" onclick="openGuidanceModal()">+ Ajukan Bimbingan</button>` : ""}
+            </div>
+            <div class="list-stack">
+              ${state.requests.map(r => `
+                <div class="row-item" style="flex-direction:column;align-items:stretch;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>${r.teamName} (${r.scheme})</strong>
+                    <span class="tag ${r.status === "ACCEPTED" ? "tag-green" : r.status === "REJECTED" ? "tag-red" : "tag-gold"}">${r.status}</span>
+                  </div>
+                  <p class="muted">${r.title} • ${r.lecturerName}</p>
+                  ${state.role === "DOSEN" && r.status === "PENDING" ? `
+                    <div style="display:flex;gap:8px;margin-top:4px;">
+                      <button class="btn-success" onclick="approveRequest('${r.id}')">✓ Setujui &amp; Buka Ruang Diskusi</button>
+                      <button class="btn-danger" onclick="rejectRequest('${r.id}')">Tolak</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ruang Diskusi Terhubung</h3>
+              <select class="form-control" style="width:auto;padding:6px 10px;font-size:12px;" onchange="state.activeChannelId=this.value;render();">
+                ${state.channels.map(c => `<option value="${c.id}" ${c.id === ch?.id ? "selected" : ""}>${c.teamName} • ${c.lecturerName}</option>`).join("")}
+              </select>
+            </div>
+            ${ch ? `
+              <div class="chat-box">
+                ${ch.messages.map(m => `
+                  <div class="bubble ${m.role === state.role ? "me" : "other"}">
+                    <strong>${m.sender}</strong><br/>${m.text}
+                    <small>${m.time}</small>
+                  </div>
+                `).join("")}
+              </div>
+              <form onsubmit="sendChat(event)" style="display:flex;gap:8px;margin-top:10px;">
+                <input id="chatInput" class="form-control" placeholder="Tulis pesan diskusi bimbingan..." />
+                <button type="submit" class="btn-primary" style="width:auto;">Kirim</button>
+              </form>
+            ` : `<p class="muted">Belum ada saluran diskusi terhubung.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfil() {
+      const isMhs = state.role === "MAHASISWA";
+      return `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Profil ${isMhs ? "Mahasiswa" : "Dosen Pembimbing"}</h3>
+            <button class="btn-outline" onclick="logout()">Keluar / Ganti Peran</button>
+          </div>
+          ${isMhs ? `
+            <div class="grid-2">
+              <div class="row-item"><span>Nama Lengkap</span><strong>${state.mahasiswa.nama}</strong></div>
+              <div class="row-item"><span>Email</span><strong>${state.mahasiswa.email}</strong></div>
+              <div class="row-item"><span>Program Studi</span><strong>${state.mahasiswa.prodi}</strong></div>
+              <div class="row-item"><span>Fakultas / Angkatan</span><strong>${state.mahasiswa.fakultas} • ${state.mahasiswa.angkatan}</strong></div>
+            </div>
+          ` : `
+            <div class="grid-2">
+              <div class="row-item"><span>Nama Dosen</span><strong>${state.dosen.nama}</strong></div>
+              <div class="row-item"><span>NUPTK</span><strong>${state.dosen.nuptk}</strong></div>
+              <div class="row-item"><span>Fakultas</span><strong>${state.dosen.fakultas}</strong></div>
+              <div class="row-item"><span>Kuota Bimbingan</span><strong>${state.dosen.kuotaTerpakai} / ${state.dosen.kuotaMaksimal} Tim</strong></div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

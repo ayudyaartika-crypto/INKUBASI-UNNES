@@ -1,0 +1,6 @@
+{
+  "name": "Inkubasi UNNES",
+  "description": "Aplikasi Mobile Learning Inkubasi Kompetisi Belmawa UNNES untuk persiapan PKM dan LIDM, bimbingan dosen, pengingat tenggat waktu, sistem manajemen proposal, dan AI compliance checker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
